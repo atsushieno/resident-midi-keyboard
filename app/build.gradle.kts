@@ -2,7 +2,6 @@ import org.gradle.kotlin.dsl.support.kotlinCompilerOptions
 
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.compose.compiler)
 }
 
@@ -10,7 +9,11 @@ kotlin.jvmToolchain(11)
 
 android {
     namespace = "org.androidaudioplugin.resident_midi_keyboard"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "org.androidaudioplugin.resident_midi_keyboard"
