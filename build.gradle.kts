@@ -4,7 +4,6 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform) apply false
     alias(libs.plugins.jetbrainsComposePlugin) apply false
     alias(libs.plugins.dokkaPlugin) apply false
-    alias(libs.plugins.metalavaPlugin) apply false
 }
 
 // Use system environment variables
